@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#004F2C" />
-    <title>TopCars — Seu próximo carro está aqui</title>
+    <meta name="theme-color" content="#D4F341" />
+    <title>AEV — Seu próximo sonho está aqui</title>
     <meta name="description" content="Encontre carros seminovos de forma simples, segura e rápida." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,14 +13,13 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="TopCars início">
+      <a class="brand" href="#" aria-label="AEV início">
         <span class="brand-mark"><i></i><i></i></span>
-        <span>top<strong>cars</strong></span>
+        <span><strong>AEV</strong></span>
       </a>
       <nav class="nav" aria-label="Navegação principal">
         <a class="active" href="#comprar">Comprar</a>
         <a href="#vender" data-open-sell>Vender</a>
-        <a href="#servicos">Serviços</a>
       </nav>
       <div class="header-actions">
         <button class="ghost-button saved-link" type="button" aria-label="Ver favoritos">
@@ -35,14 +34,14 @@
       <section class="hero" id="comprar">
         <div class="hero-shade"></div>
         <div class="hero-content">
-          <span class="eyebrow">O carro certo, do seu jeito.</span>
-          <h1>Seu próximo carro<br />começa <em>aqui.</em></h1>
+          <h1>Seu próximo sonho<br />começa <em>aqui.</em></h1>
           <p>Milhares de ofertas verificadas para você escolher sem complicação.</p>
 
           <form class="search-panel" id="search-form">
             <div class="search-tabs" role="tablist">
               <button class="tab active" type="button" data-kind="carro">Carros</button>
               <button class="tab" type="button" data-kind="moto">Motos</button>
+              <button class="tab" type="button" data-kind="barco">Barcos</button>
             </div>
             <div class="search-fields">
               <label class="main-search">
@@ -64,14 +63,12 @@
 
       <section class="quick-section" aria-label="Busca rápida">
         <div class="section-head compact">
-          <div><span class="kicker">BUSCA RÁPIDA</span><h2>Escolha seu estilo</h2></div>
+          <div><span class="kicker">BUSCA RÁPIDA</span><h2>Escolha o que te move</h2></div>
         </div>
         <div class="categories">
-          <button data-filter="SUV"><span class="vehicle-icon suv"></span><b>SUVs</b><small>1.842 ofertas</small></button>
-          <button data-filter="Hatch"><span class="vehicle-icon hatch"></span><b>Hatches</b><small>973 ofertas</small></button>
-          <button data-filter="Sedã"><span class="vehicle-icon sedan"></span><b>Sedãs</b><small>1.205 ofertas</small></button>
-          <button data-filter="Picape"><span class="vehicle-icon pickup"></span><b>Picapes</b><small>688 ofertas</small></button>
-          <button data-filter="Elétrico"><span class="bolt">ϟ</span><b>Elétricos</b><small>314 ofertas</small></button>
+          <button data-filter="Carro"><svg class="category-svg" viewBox="0 0 64 36"><path d="M8 24h48l-4-10-10-5H24l-8 8H9a4 4 0 0 0-4 4v3Z"/><circle cx="17" cy="27" r="5"/><circle cx="48" cy="27" r="5"/></svg><b>Carros</b><small>3.708 ofertas</small></button>
+          <button data-filter="Moto"><svg class="category-svg" viewBox="0 0 64 36"><circle cx="15" cy="26" r="8"/><circle cx="50" cy="26" r="8"/><path d="m15 26 11-14h11l13 14M26 12l8 14H15m19 0 7-19h7"/></svg><b>Motos</b><small>841 ofertas</small></button>
+          <button data-filter="Barco"><svg class="category-svg" viewBox="0 0 64 36"><path d="M7 20h50l-8 11H17L7 20Zm15 0V7h20l8 13M8 34c5-3 9 3 14 0s9 3 14 0 9 3 14 0"/></svg><b>Barcos</b><small>126 ofertas</small></button>
         </div>
       </section>
 
@@ -81,20 +78,20 @@
           <a href="#destaques" id="view-all">Ver todos os veículos <svg><use href="#arrow"></use></svg></a>
         </div>
         <div class="cards" id="cards">
-          <article class="car-card" data-search="Jeep Compass Limited SUV 2022 automático flex" data-url="carro.html?id=compass" tabindex="0" role="link" aria-label="Ver detalhes do Jeep Compass Limited">
-            <div class="card-image"><img src="assets/jeep-compass-2022.jpg" alt="Jeep Compass Limited 2022 prata" /><span class="tag">Super oferta</span><button class="heart" aria-label="Favoritar Jeep Compass"><svg><use href="#heart"></use></svg></button><small>Ver anúncio</small></div>
+          <article class="car-card" data-kind="carro" data-search="Carro Jeep Compass Limited SUV 2022 automático flex" data-url="carro.html?id=compass" tabindex="0" role="link" aria-label="Ver detalhes do Jeep Compass Limited">
+            <div class="card-image"><img src="assets/jeep-compass-2022.jpg" alt="Jeep Compass Limited 2022 prata" /><button class="heart" aria-label="Favoritar Jeep Compass"><svg><use href="#heart"></use></svg></button><small>Ver anúncio</small></div>
             <div class="card-body"><span>JEEP</span><h3>Compass Limited</h3><p>2.0 TD350 Turbo Diesel • Automático</p><div class="specs"><span>2022/2022</span><i></i><span>48.120 km</span></div><div class="price"><small>Por apenas</small><strong>R$ 149.990</strong><em>R$ 2.384/mês</em></div></div>
           </article>
-          <article class="car-card" data-search="Volkswagen T-Cross Highline SUV 2023 automático flex" data-url="carro.html?id=tcross" tabindex="0" role="link" aria-label="Ver detalhes do Volkswagen T-Cross Highline">
-            <div class="card-image"><img src="assets/volkswagen-t-cross-2023.jpg" alt="Volkswagen T-Cross Highline 2023 preto" /><span class="tag new">Baixa km</span><button class="heart" aria-label="Favoritar T-Cross"><svg><use href="#heart"></use></svg></button><small>Ver anúncio</small></div>
+          <article class="car-card" data-kind="carro" data-search="Carro Volkswagen T-Cross Highline SUV 2023 automático flex" data-url="carro.html?id=tcross" tabindex="0" role="link" aria-label="Ver detalhes do Volkswagen T-Cross Highline">
+            <div class="card-image"><img src="assets/volkswagen-t-cross-2023.jpg" alt="Volkswagen T-Cross Highline 2023 preto" /><button class="heart" aria-label="Favoritar T-Cross"><svg><use href="#heart"></use></svg></button><small>Ver anúncio</small></div>
             <div class="card-body"><span>VOLKSWAGEN</span><h3>T-Cross Highline</h3><p>1.4 250 TSI Total Flex • Automático</p><div class="specs"><span>2023/2023</span><i></i><span>21.640 km</span></div><div class="price"><small>Por apenas</small><strong>R$ 137.890</strong><em>R$ 2.191/mês</em></div></div>
           </article>
-          <article class="car-card" data-search="Toyota Corolla Altis Sedã 2021 híbrido automático" data-url="carro.html?id=corolla" tabindex="0" role="link" aria-label="Ver detalhes do Toyota Corolla Altis Hybrid">
-            <div class="card-image"><img src="assets/toyota-corolla-hybrid-2021.jpg" alt="Toyota Corolla Altis Hybrid 2021 branco" /><span class="tag dark">Híbrido</span><button class="heart" aria-label="Favoritar Corolla"><svg><use href="#heart"></use></svg></button><small>Ver anúncio</small></div>
+          <article class="car-card" data-kind="carro" data-search="Carro Toyota Corolla Altis Sedã 2021 híbrido automático" data-url="carro.html?id=corolla" tabindex="0" role="link" aria-label="Ver detalhes do Toyota Corolla Altis Hybrid">
+            <div class="card-image"><img src="assets/toyota-corolla-hybrid-2021.jpg" alt="Toyota Corolla Altis Hybrid 2021 branco" /><button class="heart" aria-label="Favoritar Corolla"><svg><use href="#heart"></use></svg></button><small>Ver anúncio</small></div>
             <div class="card-body"><span>TOYOTA</span><h3>Corolla Altis Hybrid</h3><p>1.8 VVT-i Hybrid Flex • Automático</p><div class="specs"><span>2021/2022</span><i></i><span>38.900 km</span></div><div class="price"><small>Por apenas</small><strong>R$ 146.490</strong><em>R$ 2.328/mês</em></div></div>
           </article>
-          <article class="car-card" data-search="Fiat Toro Volcano Picape 2022 diesel automático" data-url="carro.html?id=toro" tabindex="0" role="link" aria-label="Ver detalhes da Fiat Toro Volcano">
-            <div class="card-image"><img src="assets/fiat-toro-volcano-2022.jpg" alt="Fiat Toro Volcano 2022 branca" /><span class="tag">Preço justo</span><button class="heart" aria-label="Favoritar Fiat Toro"><svg><use href="#heart"></use></svg></button><small>Ver anúncio</small></div>
+          <article class="car-card" data-kind="carro" data-search="Carro Fiat Toro Volcano Picape 2022 diesel automático" data-url="carro.html?id=toro" tabindex="0" role="link" aria-label="Ver detalhes da Fiat Toro Volcano">
+            <div class="card-image"><img src="assets/fiat-toro-volcano-2022.jpg" alt="Fiat Toro Volcano 2022 branca" /><button class="heart" aria-label="Favoritar Fiat Toro"><svg><use href="#heart"></use></svg></button><small>Ver anúncio</small></div>
             <div class="card-body"><span>FIAT</span><h3>Toro Volcano</h3><p>2.0 Turbo Diesel 4x4 • Automático</p><div class="specs"><span>2022/2022</span><i></i><span>54.300 km</span></div><div class="price"><small>Por apenas</small><strong>R$ 142.900</strong><em>R$ 2.271/mês</em></div></div>
           </article>
         </div>
@@ -102,14 +99,14 @@
       </section>
 
       <section class="sell-banner" id="vender">
-        <div><span class="kicker light">VENDA SEU CARRO</span><h2>Seu carro vale mais<br />do que ficar parado.</h2><p>Anuncie grátis, receba propostas e negocie com segurança.</p><button type="button" data-open-sell>Quero vender meu carro <svg><use href="#arrow"></use></svg></button></div>
-        <div class="sell-stat"><strong>+12 mil</strong><span>carros vendidos<br />no último mês</span></div>
+        <div><span class="kicker light">VENDA SEU VEÍCULO</span><h2>Seu veículo vale mais<br />do que ficar parado.</h2><p>Anuncie grátis, receba propostas e negocie com segurança.</p><button type="button" data-open-sell>Quero anunciar <svg><use href="#arrow"></use></svg></button></div>
+        <div class="sell-stat"><strong>+12 mil</strong><span>negócios realizados<br />no último mês</span></div>
       </section>
     </main>
 
-    <footer><a class="brand footer-brand" href="#"><span class="brand-mark"><i></i><i></i></span><span>top<strong>cars</strong></span></a><p>Um jeito simples de comprar e vender seu carro.</p><span>© 2026 TopCars.</span></footer>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark"><i></i><i></i></span><span><strong>AEV</strong></span></a><p>Um jeito simples de comprar e vender o que move você.</p><span>© 2026 AEV.</span></footer>
 
-    <dialog id="sell-dialog"><button class="close" aria-label="Fechar">×</button><span class="modal-icon">↗</span><h2>Venda seu carro</h2><p>Conte pra gente qual é o seu carro e receba uma estimativa grátis.</p><form method="dialog" id="sell-form"><label>Marca e modelo<input required placeholder="Ex.: Honda Civic" /></label><label>Seu WhatsApp<input required inputmode="tel" placeholder="(11) 99999-9999" /></label><button type="submit">Quero uma avaliação</button></form></dialog>
+    <dialog id="sell-dialog"><button class="close" aria-label="Fechar">×</button><span class="modal-icon">↗</span><h2>Anuncie seu veículo</h2><p>Conte pra gente qual veículo você quer anunciar e receba uma estimativa grátis.</p><form method="dialog" id="sell-form"><label>Tipo, marca e modelo<input required placeholder="Ex.: carro, moto ou barco" /></label><label>Seu WhatsApp<input required inputmode="tel" placeholder="(11) 99999-9999" /></label><button type="submit">Quero uma avaliação</button></form></dialog>
     <div class="toast" id="toast" role="status"></div>
 
     <svg class="svg-defs" aria-hidden="true"><defs>

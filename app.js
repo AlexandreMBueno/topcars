@@ -12,7 +12,7 @@ const toast = (message) => {
 $$('.tab').forEach((tab) => tab.addEventListener('click', () => {
   $$('.tab').forEach((item) => item.classList.remove('active'));
   tab.classList.add('active');
-  $('#query').placeholder = tab.dataset.kind === 'moto' ? 'Marca ou modelo da moto' : 'Marca, modelo ou palavra-chave';
+  $('#query').placeholder = tab.dataset.kind === 'moto' ? 'Marca ou modelo da moto' : tab.dataset.kind === 'barco' ? 'Marca ou modelo da embarcação' : 'Marca, modelo ou palavra-chave';
 }));
 
 const filterCards = (term = '') => {
@@ -44,6 +44,11 @@ $$('.categories button').forEach((button) => button.addEventListener('click', ()
   filterCards(isActive ? '' : button.dataset.filter);
   $('#destaques').scrollIntoView({ behavior: 'smooth' });
 }));
+
+const originalCards = $$(".car-card");
+for (let round = 0; round < 2; round += 1) {
+  originalCards.forEach((card) => $("#cards").appendChild(card.cloneNode(true)));
+}
 
 let saved = 0;
 $$('.heart').forEach((button) => button.addEventListener('click', (event) => {
@@ -82,4 +87,4 @@ $('.close', dialog).addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 $('#sell-form').addEventListener('submit', () => setTimeout(() => toast('Recebemos seus dados. Falamos com você em breve!'), 120));
 
-$('.menu-button').addEventListener('click', () => toast('Menu: Comprar • Vender • Serviços'));
+$('.menu-button').addEventListener('click', () => toast('Menu: Comprar • Vender'));

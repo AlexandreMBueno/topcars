@@ -53,7 +53,7 @@ document.querySelectorAll('[data-car-image]').forEach((image) => {
   image.src = car.image;
   image.alt = car.alt;
 });
-document.title = car.title + ' | TopCars';
+document.title = car.title + ' | AEV';
 
 const facts = [
   ['◷','Ano',car.year], ['⌁','Quilometragem',car.km], ['◈','Combustível',car.fuel],
@@ -80,7 +80,7 @@ const toast = (message) => {
   window.detailToastTimer = setTimeout(() => element.classList.remove('show'), 2500);
 };
 
-let saved = localStorage.getItem('topcars-favorite-' + id) === 'true';
+let saved = localStorage.getItem('aev-favorite-' + id) === 'true';
 const favoriteButtons = document.querySelectorAll('.detail-favorite');
 const syncFavorite = () => favoriteButtons.forEach((button) => {
   button.classList.toggle('saved', saved);
@@ -90,7 +90,7 @@ const syncFavorite = () => favoriteButtons.forEach((button) => {
 syncFavorite();
 favoriteButtons.forEach((button) => button.addEventListener('click', () => {
   saved = !saved;
-  localStorage.setItem('topcars-favorite-' + id, String(saved));
+  localStorage.setItem('aev-favorite-' + id, String(saved));
   syncFavorite();
   toast(saved ? 'Veículo salvo nos favoritos' : 'Veículo removido dos favoritos');
 }));
@@ -103,7 +103,7 @@ document.querySelector('#contact-form').addEventListener('submit', (event) => {
 document.querySelector('#simulate-button').addEventListener('click', () => toast('Simulação disponível em breve.'));
 
 document.querySelector('#share-button').addEventListener('click', async () => {
-  const data = { title: document.title, text: car.title + ' na TopCars', url: window.location.href };
+  const data = { title: document.title, text: car.title + ' na AEV', url: window.location.href };
   if (navigator.share) {
     try { await navigator.share(data); } catch (error) { if (error.name !== 'AbortError') toast('Não foi possível compartilhar.'); }
   } else {
@@ -124,4 +124,4 @@ const closeViewer = () => { viewer.classList.remove('open'); viewer.setAttribute
 viewer.querySelector('button').addEventListener('click', closeViewer);
 viewer.addEventListener('click', (event) => { if (event.target === viewer) closeViewer(); });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeViewer(); });
-document.querySelector('.menu-button').addEventListener('click', () => toast('Menu: Comprar • Vender • Serviços'));
+document.querySelector('.menu-button').addEventListener('click', () => toast('Menu: Comprar • Vender'));
