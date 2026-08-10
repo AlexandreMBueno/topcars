@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#004F2C" />
+    <title>TopCars — Seu próximo carro está aqui</title>
+    <meta name="description" content="Encontre carros seminovos de forma simples, segura e rápida." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TopCars início">
+        <span class="brand-mark"><i></i><i></i></span>
+        <span>top<strong>cars</strong></span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="active" href="#comprar">Comprar</a>
+        <a href="#vender" data-open-sell>Vender</a>
+        <a href="#servicos">Serviços</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-button saved-link" type="button" aria-label="Ver favoritos">
+          <svg><use href="#heart"></use></svg><span>Favoritos</span><b id="saved-count">0</b>
+        </button>
+        <button class="account" type="button"><span>AC</span><em>Entrar</em><svg><use href="#chevron"></use></svg></button>
+        <button class="menu-button" type="button" aria-label="Abrir menu"><svg><use href="#menu"></use></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="comprar">
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <span class="eyebrow">O carro certo, do seu jeito.</span>
+          <h1>Seu próximo carro<br />começa <em>aqui.</em></h1>
+          <p>Milhares de ofertas verificadas para você escolher sem complicação.</p>
+
+          <form class="search-panel" id="search-form">
+            <div class="search-tabs" role="tablist">
+              <button class="tab active" type="button" data-kind="carro">Carros</button>
+              <button class="tab" type="button" data-kind="moto">Motos</button>
+            </div>
+            <div class="search-fields">
+              <label class="main-search">
+                <svg><use href="#search"></use></svg>
+                <span>Estou procurando por</span>
+                <input id="query" type="search" placeholder="Marca, modelo ou palavra-chave" autocomplete="off" />
+              </label>
+              <label class="location-search">
+                <svg><use href="#pin"></use></svg>
+                <span>Localização</span>
+                <input id="location" type="text" value="São Paulo - SP" />
+              </label>
+              <button class="search-button" type="submit">Ver ofertas <svg><use href="#arrow"></use></svg></button>
+            </div>
+          </form>
+        </div>
+        <a class="hero-note" href="#destaques"><span>↓</span> Confira os destaques</a>
+      </section>
+
+      <section class="quick-section" aria-label="Busca rápida">
+        <div class="section-head compact">
+          <div><span class="kicker">BUSCA RÁPIDA</span><h2>Escolha seu estilo</h2></div>
+        </div>
+        <div class="categories">
+          <button data-filter="SUV"><span class="vehicle-icon suv"></span><b>SUVs</b><small>1.842 ofertas</small></button>
+          <button data-filter="Hatch"><span class="vehicle-icon hatch"></span><b>Hatches</b><small>973 ofertas</small></button>
+          <button data-filter="Sedã"><span class="vehicle-icon sedan"></span><b>Sedãs</b><small>1.205 ofertas</small></button>
+          <button data-filter="Picape"><span class="vehicle-icon pickup"></span><b>Picapes</b><small>688 ofertas</small></button>
+          <button data-filter="Elétrico"><span class="bolt">ϟ</span><b>Elétricos</b><small>314 ofertas</small></button>
+        </div>
+      </section>
+
+      <section class="listings" id="destaques">
+        <div class="section-head">
+          <div><span class="kicker">SELECIONADOS PARA VOCÊ</span><h2>Ofertas em destaque</h2></div>
+          <a href="#destaques" id="view-all">Ver todos os veículos <svg><use href="#arrow"></use></svg></a>
+        </div>
+        <div class="cards" id="cards">
+          <article class="car-card" data-search="Jeep Compass Limited SUV 2022 automático flex">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85" alt="SUV cinza em uma estrada" /><span class="tag">Super oferta</span><button class="heart" aria-label="Favoritar Jeep Compass"><svg><use href="#heart"></use></svg></button><small>1 / 8</small></div>
+            <div class="card-body"><span>JEEP</span><h3>Compass Limited</h3><p>2.0 TD350 Turbo Diesel • Automático</p><div class="specs"><span>2022/2022</span><i></i><span>48.120 km</span></div><div class="price"><small>Por apenas</small><strong>R$ 149.990</strong><em>R$ 2.384/mês</em></div></div>
+          </article>
+          <article class="car-card" data-search="Volkswagen T-Cross Highline SUV 2023 automático flex">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=900&q=85" alt="Carro branco moderno" /><span class="tag new">Baixa km</span><button class="heart" aria-label="Favoritar T-Cross"><svg><use href="#heart"></use></svg></button><small>1 / 10</small></div>
+            <div class="card-body"><span>VOLKSWAGEN</span><h3>T-Cross Highline</h3><p>1.4 250 TSI Total Flex • Automático</p><div class="specs"><span>2023/2023</span><i></i><span>21.640 km</span></div><div class="price"><small>Por apenas</small><strong>R$ 137.890</strong><em>R$ 2.191/mês</em></div></div>
+          </article>
+          <article class="car-card" data-search="Toyota Corolla Altis Sedã 2021 híbrido automático">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85" alt="Sedã azul esportivo" /><span class="tag dark">Híbrido</span><button class="heart" aria-label="Favoritar Corolla"><svg><use href="#heart"></use></svg></button><small>1 / 12</small></div>
+            <div class="card-body"><span>TOYOTA</span><h3>Corolla Altis Hybrid</h3><p>1.8 VVT-i Hybrid Flex • Automático</p><div class="specs"><span>2021/2022</span><i></i><span>38.900 km</span></div><div class="price"><small>Por apenas</small><strong>R$ 146.490</strong><em>R$ 2.328/mês</em></div></div>
+          </article>
+          <article class="car-card" data-search="Fiat Toro Volcano Picape 2022 diesel automático">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=85" alt="Picape em paisagem natural" /><span class="tag">Preço justo</span><button class="heart" aria-label="Favoritar Fiat Toro"><svg><use href="#heart"></use></svg></button><small>1 / 9</small></div>
+            <div class="card-body"><span>FIAT</span><h3>Toro Volcano</h3><p>2.0 Turbo Diesel 4x4 • Automático</p><div class="specs"><span>2022/2022</span><i></i><span>54.300 km</span></div><div class="price"><small>Por apenas</small><strong>R$ 142.900</strong><em>R$ 2.271/mês</em></div></div>
+          </article>
+        </div>
+        <div class="empty-state" id="empty-state"><span>⌕</span><h3>Nenhum veículo encontrado</h3><p>Tente buscar por outra marca ou modelo.</p><button type="button" id="clear-search">Limpar busca</button></div>
+      </section>
+
+      <section class="sell-banner" id="vender">
+        <div><span class="kicker light">VENDA SEU CARRO</span><h2>Seu carro vale mais<br />do que ficar parado.</h2><p>Anuncie grátis, receba propostas e negocie com segurança.</p><button type="button" data-open-sell>Quero vender meu carro <svg><use href="#arrow"></use></svg></button></div>
+        <div class="sell-stat"><strong>+12 mil</strong><span>carros vendidos<br />no último mês</span></div>
+      </section>
+    </main>
+
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark"><i></i><i></i></span><span>top<strong>cars</strong></span></a><p>Um jeito simples de comprar e vender seu carro.</p><span>© 2026 TopCars.</span></footer>
+
+    <dialog id="sell-dialog"><button class="close" aria-label="Fechar">×</button><span class="modal-icon">↗</span><h2>Venda seu carro</h2><p>Conte pra gente qual é o seu carro e receba uma estimativa grátis.</p><form method="dialog" id="sell-form"><label>Marca e modelo<input required placeholder="Ex.: Honda Civic" /></label><label>Seu WhatsApp<input required inputmode="tel" placeholder="(11) 99999-9999" /></label><button type="submit">Quero uma avaliação</button></form></dialog>
+    <div class="toast" id="toast" role="status"></div>
+
+    <svg class="svg-defs" aria-hidden="true"><defs>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"></path></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"></path></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+    </defs></svg>
+    <script src="app.js"></script>
+  </body>
+</html>
