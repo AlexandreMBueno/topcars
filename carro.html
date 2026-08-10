@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#004F2C" />
+    <meta name="description" content="Detalhes do veículo anunciado na TopCars." />
+    <title>Veículo | TopCars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="details.css" />
+  </head>
+  <body class="detail-page">
+    <header class="topbar detail-topbar">
+      <a class="brand" href="index.html" aria-label="TopCars início">
+        <span class="brand-mark"><i></i><i></i></span>
+        <span>top<strong>cars</strong></span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="active" href="index.html#comprar">Comprar</a>
+        <a href="index.html#vender">Vender</a>
+        <a href="index.html#servicos">Serviços</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-button detail-favorite" type="button"><svg><use href="#heart"></use></svg><span>Favoritar</span></button>
+        <button class="account" type="button"><span>AC</span><em>Entrar</em><svg><use href="#chevron"></use></svg></button>
+        <button class="menu-button" type="button" aria-label="Abrir menu"><svg><use href="#menu"></use></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="detail-shell">
+        <nav class="breadcrumb" aria-label="Caminho da página">
+          <a href="index.html">Início</a><span>›</span><a href="index.html#destaques">Comprar</a><span>›</span><span data-field="shortTitle"></span>
+        </nav>
+
+        <section class="vehicle-heading">
+          <div>
+            <span class="vehicle-brand" data-field="brand"></span>
+            <h1 data-field="title"></h1>
+            <p data-field="variant"></p>
+          </div>
+          <div class="heading-actions">
+            <button type="button" id="share-button"><svg><use href="#share"></use></svg> Compartilhar</button>
+            <button type="button" class="detail-favorite"><svg><use href="#heart"></use></svg> Salvar</button>
+          </div>
+        </section>
+
+        <section class="vehicle-gallery" aria-label="Galeria do veículo">
+          <button class="gallery-main gallery-tile" type="button" data-position="center" aria-label="Ver foto principal">
+            <img data-car-image data-field-alt="alt" alt="" />
+            <span class="gallery-badge" data-field="tag"></span>
+          </button>
+          <button class="gallery-side gallery-tile crop-front" type="button" data-position="left" aria-label="Ver detalhe dianteiro">
+            <img data-car-image data-field-alt="alt" alt="" />
+          </button>
+          <button class="gallery-side gallery-tile crop-rear" type="button" data-position="right" aria-label="Ver detalhe lateral">
+            <img data-car-image data-field-alt="alt" alt="" />
+            <span class="photo-count">3 visualizações</span>
+          </button>
+        </section>
+
+        <div class="content-grid">
+          <div class="vehicle-content">
+            <section class="detail-card facts-section">
+              <div class="section-title"><span>VISÃO GERAL</span><h2>Os detalhes que importam</h2></div>
+              <div class="facts-grid" id="facts-grid"></div>
+            </section>
+
+            <section class="detail-card">
+              <div class="section-title"><span>SOBRE ESTE CARRO</span><h2>Pronto para sua próxima história</h2></div>
+              <p class="vehicle-description" data-field="description"></p>
+              <div class="confidence-strip">
+                <div><b>✓</b><span><strong>Oferta verificada</strong><small>Dados revisados pela TopCars</small></span></div>
+                <div><b>✓</b><span><strong>Compra segura</strong><small>Negociação com suporte</small></span></div>
+                <div><b>✓</b><span><strong>Procedência</strong><small>Documentação conferida</small></span></div>
+              </div>
+            </section>
+
+            <section class="detail-card">
+              <div class="section-title"><span>EQUIPAMENTOS</span><h2>Tudo o que vem no veículo</h2></div>
+              <ul class="feature-list" id="feature-list"></ul>
+            </section>
+
+            <section class="detail-card seller-card">
+              <div class="seller-logo"><span class="brand-mark"><i></i><i></i></span></div>
+              <div><small>VENDIDO POR</small><h2>TopCars Seminovos</h2><p>Loja verificada • São Paulo, SP</p></div>
+              <div class="seller-rating"><strong>4,9</strong><span>★★★★★</span><small>328 avaliações</small></div>
+            </section>
+          </div>
+
+          <aside class="purchase-card">
+            <span class="price-label">Preço do veículo</span>
+            <strong class="vehicle-price" data-field="price"></strong>
+            <p class="finance-line">Financie a partir de <b data-field="monthly"></b></p>
+            <div class="price-note"><span>Preço justo</span><p>Valor competitivo para veículos similares na sua região.</p></div>
+
+            <form id="contact-form">
+              <h2>Tenho interesse</h2>
+              <p>Envie seus dados e a loja entra em contato.</p>
+              <label>Nome<input name="name" required placeholder="Como podemos chamar você?" /></label>
+              <label>WhatsApp<input name="phone" required inputmode="tel" placeholder="(11) 99999-9999" /></label>
+              <label>E-mail<input name="email" required type="email" placeholder="voce@email.com" /></label>
+              <button class="primary-cta" type="submit">Falar com o vendedor <svg><use href="#arrow"></use></svg></button>
+            </form>
+            <button class="secondary-cta" id="simulate-button" type="button">Simular financiamento</button>
+            <small class="privacy-note">Seus dados são protegidos e usados apenas para este atendimento.</small>
+          </aside>
+        </div>
+
+        <section class="similar-section">
+          <div class="section-title"><span>VOCÊ TAMBÉM PODE GOSTAR</span><h2>Outras ofertas selecionadas</h2></div>
+          <div class="similar-grid" id="similar-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="detail-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><i></i><i></i></span><span>top<strong>cars</strong></span></a><p>Escolha com calma. Compre com confiança.</p><span>© 2026 TopCars.</span></footer>
+    <div class="image-viewer" id="image-viewer" aria-hidden="true"><button type="button" aria-label="Fechar">×</button><img alt="" /></div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <svg class="svg-defs" aria-hidden="true"><defs>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8Z"></path></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"></path></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+      <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></symbol>
+    </defs></svg>
+    <script src="details.js"></script>
+  </body>
+</html>

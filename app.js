@@ -46,7 +46,8 @@ $$('.categories button').forEach((button) => button.addEventListener('click', ()
 }));
 
 let saved = 0;
-$$('.heart').forEach((button) => button.addEventListener('click', () => {
+$$('.heart').forEach((button) => button.addEventListener('click', (event) => {
+  event.stopPropagation();
   const active = button.classList.toggle('saved');
   saved += active ? 1 : -1;
   const count = $('#saved-count');
@@ -54,6 +55,19 @@ $$('.heart').forEach((button) => button.addEventListener('click', () => {
   count.style.display = saved ? 'grid' : 'none';
   toast(active ? 'Veículo adicionado aos favoritos' : 'Veículo removido dos favoritos');
 }));
+
+$$('.car-card').forEach((card) => {
+  const openDetails = () => { window.location.href = card.dataset.url; };
+  card.addEventListener('click', (event) => {
+    if (!event.target.closest('button, a')) openDetails();
+  });
+  card.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openDetails();
+    }
+  });
+});
 
 $('.saved-link').addEventListener('click', () => toast(saved ? `Você tem ${saved} veículo${saved > 1 ? 's' : ''} salvo${saved > 1 ? 's' : ''}` : 'Você ainda não salvou veículos'));
 $('#clear-search').addEventListener('click', () => { $('#query').value = ''; filterCards(); });
